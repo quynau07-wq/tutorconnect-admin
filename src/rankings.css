@@ -1,0 +1,356 @@
+.rk {
+  display: grid;
+  gap: 18px;
+  color: var(--ink);
+  min-width: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.rk button {
+  font: inherit;
+  line-height: 1.45;
+  font-weight: 700;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  padding: 0;
+  min-height: 0;
+}
+.rk small,
+.rk-note,
+.rk-empty {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+.rk-options,
+.rk-options > div,
+.rk-options button,
+.rk-filters,
+.rk-tabs label,
+.rk-person,
+.rk-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rk-options {
+  justify-content: space-between;
+}
+.rk-options > div,
+.rk-options > button,
+.rk-metrics button,
+.rk-panel {
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: var(--shadow);
+  border-radius: 18px;
+}
+.rk-options > div {
+  padding: 4px;
+  gap: 2px;
+  border-radius: 14px;
+}
+.rk-options button,
+.rk-filters button,
+.rk-more {
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.rk button:hover {
+  background: #edf8f6;
+  color: var(--pine);
+}
+.rk-options button[aria-pressed='true'] {
+  background: var(--pine);
+  color: white;
+}
+.rk-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.rk-metrics button {
+  display: grid;
+  text-align: left;
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+  align-items: center;
+  padding: 18px;
+  transition: transform 0.18s;
+}
+.rk-metrics button:hover {
+  transform: translateY(-2px);
+  border-color: #93bcb2;
+}
+.rk-metrics button:first-child {
+  background: linear-gradient(115deg, #0a344b, #006e62);
+  color: white;
+}
+.rk-metrics button:first-child small {
+  color: #c5f2e6;
+}
+.rk-metrics svg {
+  color: var(--pine);
+}
+.rk-metrics button:first-child svg {
+  color: var(--gold);
+}
+.rk-metrics button:nth-child(3) svg {
+  color: #b0640a;
+}
+.rk-metrics strong,
+.rk-metrics small {
+  grid-column: 1/-1;
+}
+.rk-metrics strong {
+  font-size: clamp(20px, 1.65vw, 30px);
+  font-weight: 800;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.rk-panel {
+  overflow: hidden;
+  min-width: 0;
+}
+.rk-tabs {
+  padding: 18px 20px 12px;
+}
+.rk-tabs label {
+  flex-wrap: nowrap;
+  border: 1px solid var(--line);
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--muted);
+  max-width: 100%;
+}
+.rk-tabs input {
+  color: var(--ink);
+  height: 40px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-width: 0;
+  width: 215px;
+  font-size: 13px;
+}
+.rk-tabs label:focus-within {
+  outline: 2px solid var(--pine);
+}
+.rk-tabs input:focus {
+  outline: none;
+}
+.rk-filters {
+  padding: 0 20px;
+  color: var(--muted);
+  gap: 6px;
+}
+.rk-filters button {
+  padding: 7px 10px;
+  background: #f4f8fb;
+  font-size: 12px;
+}
+.rk-filters b {
+  margin-left: 4px;
+  font-size: 11px;
+}
+.rk-filters button[aria-pressed='true'] {
+  background: var(--mint);
+  color: var(--pine);
+  box-shadow: inset 0 0 0 1px #93d8c2;
+}
+.rk-note {
+  margin: 12px 20px 16px;
+}
+.rk .rk-grid {
+  display: grid;
+  grid-template-columns: 38px minmax(180px, 2fr) minmax(95px, 1fr) minmax(122px, 1fr) minmax(120px, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 20px;
+  border-radius: 0;
+  font-size: 13px;
+}
+.rk .rk-head {
+  background: #f3f7fa;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.rk-item > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.rk-item > span.rk-top {
+  color: #855100;
+  background: #ffefc5;
+}
+.rk-entry {
+  border-top: 1px solid #e7eef1;
+}
+.rk-item[aria-expanded='true'] {
+  background: #effaf6;
+}
+.rk-item[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.rk-person {
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.rk-person > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rk-person .person-avatar {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.rk-meter > span {
+  display: block;
+  margin-top: 6px;
+  width: 85%;
+  border-radius: 4px;
+  height: 6px;
+  background: #e9f1f3;
+}
+.rk-meter i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #087466, #39b69f);
+  border-radius: 4px;
+}
+.rk .rk-wait,
+.rk-wait small {
+  color: #a15105;
+}
+.rk-detail {
+  background: #f6fafc;
+  border-left: 4px solid var(--pine);
+  padding: 16px 24px;
+  font-size: 13px;
+}
+.rk-summary {
+  gap: 10px 24px;
+  color: var(--muted);
+  padding-bottom: 12px;
+}
+.rk-summary b {
+  color: var(--ink);
+}
+.rk-line {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.rk-line > div:last-child {
+  text-align: right;
+}
+.rk-empty,
+.rk .rk-more {
+  text-align: center;
+  padding: 26px;
+  width: 100%;
+}
+@media (max-width: 1160px) {
+  .rk-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rk .rk-grid {
+    gap: 8px;
+    padding: 12px;
+  }
+}
+@media (max-width: 960px) {
+  .rk .rk-head {
+    display: none;
+  }
+  .rk .rk-item {
+    grid-template-columns: 30px 1fr 1fr 1fr 18px;
+  }
+  .rk-person {
+    grid-column: 2/5;
+  }
+  .rk-item > svg {
+    grid-area: 1/5;
+  }
+  .rk-meter {
+    grid-column: 2;
+  }
+  .rk .rk-item > span:nth-child(3):before,
+  .rk .rk-item > span:nth-child(4):before,
+  .rk .rk-item > span:nth-child(5):before {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    content: 'Chờ trả';
+  }
+  .rk .rk-item > span:nth-child(3):before {
+    content: attr(data-label);
+  }
+  .rk .rk-item > span:nth-child(4):before {
+    content: 'Sau hoàn';
+  }
+  .rk-line {
+    grid-template-columns: 1fr;
+  }
+  .rk-line > div:last-child {
+    text-align: left;
+  }
+}
+@media (max-width: 540px) {
+  .rk {
+    gap: 12px;
+  }
+  .rk-metrics {
+    gap: 8px;
+  }
+  .rk-metrics button {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 12px;
+  }
+  .rk-metrics strong {
+    font-size: 17px;
+  }
+  .rk-tabs,
+  .rk-filters {
+    padding: 12px;
+  }
+  .rk .rk-item {
+    grid-template-columns: 22px 1fr 1.3fr 1fr 12px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .rk-meter {
+    grid-column: 1/3;
+  }
+  .rk-options button {
+    padding: 8px;
+  }
+  .rk-detail {
+    padding: 14px;
+  }
+  .rk .rk-item > span:first-child {
+    width: 23px;
+    height: 23px;
+  }
+}

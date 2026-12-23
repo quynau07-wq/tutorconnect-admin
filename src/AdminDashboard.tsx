@@ -1,5 +1,7 @@
 import WalletDashboard from './WalletDashboard';
-import {WalletCards} from 'lucide-react';
+import Rankings from './Rankings';
+import PersonAvatar, {imageSource} from './PersonAvatar';
+import {Trophy,WalletCards} from 'lucide-react';
 import AccountDetails from './AccountDetails';
 import {TutorTabs, TutorFields, tutorDraft, tutorEditChanges, tutorEditError} from './TutorEditor';
 import { ageFromBirthDate } from './age';
@@ -95,21 +97,6 @@ const getStatusText = (status?: string) =>
     rejected: 'Bị từ chối',
     locked: 'Đã khóa',
   }[status || 'active'] || status);
-const imageSource = (value?: string | null) => {
-  if (!value) return '';
-  if (/^(data:image\/(png|jpe?g|gif|webp);base64,|https?:\/\/)/i.test(value)) return value;
-  if (/^[A-Za-z0-9+/=\s]+$/.test(value))
-    return `data:image/${
-      value.startsWith('iVBOR')
-        ? 'png'
-        : value.startsWith('R0lG')
-        ? 'gif'
-        : value.startsWith('UklGR')
-        ? 'webp'
-        : 'jpeg'
-    };base64,${value.replace(/\s/g, '')}`;
-  return '';
-};
 const toAddressText = (value?: AddressState | string | null) => {
   if (!value) return 'Chưa cập nhật';
   if (typeof value === 'string') return value || 'Chưa cập nhật';
@@ -731,6 +718,7 @@ const pages = {
     hint: 'Kiểm tra lịch học, tiến độ và nhật ký lớp.',
   },
   wallet:{icon:WalletCards,label:'Giao dịch & hoàn tiền',title:'Giao dịch và hoàn tiền',hint:'Kiểm tra dòng tiền, duyệt yêu cầu và đối soát ZaloPay Sandbox.'},
+  rankings: {icon:Trophy,label:'Thống kê & xếp hạng',title:'Thống kê & xếp hạng',hint:'Theo dõi lượt đặt gia sư, chi tiêu và các đơn chưa thanh toán.'},
   revenue: {
     icon: ChartNoAxesCombined,
     label: 'Doanh thu',
@@ -748,7 +736,7 @@ type Page = keyof typeof pages;
 const groups: { title: string; items: Page[]; restricted?: boolean }[] = [
   { title: 'Tài khoản', items: ['review', 'parents', 'tutors'] },
   { title: 'Vận hành', items: ['jobs', 'contracts', 'operations'] },
-  { title: 'Trung tâm', items: ['wallet','revenue', 'staff'], restricted: true },
+  { title: 'Trung tâm', items: ['rankings','wallet','revenue', 'staff'], restricted: true },
 ];
 const summaries = [
   { key: 'all', label: 'Tất cả', icon: Users },
@@ -1126,9 +1114,7 @@ const AdminDashboard = ({ user, role }: Props) => {
                           <tr key={item.id}>
                             <td data-label={reviewTab ? 'Ứng viên' : 'Tài khoản'}>
                               <div className="person">
-                                <span aria-hidden="true" className="person-avatar">
-                                  {initials(item.displayName || item.email || '?')}
-                                </span>
+                                <PersonAvatar person={item} />
                                 <div>
                                   <strong>{item.displayName || 'Chưa cập nhật'}</strong>
                                   <small>{item.email}</small>
@@ -1225,6 +1211,7 @@ const AdminDashboard = ({ user, role }: Props) => {
           </>
         )}
         {tab === 'wallet' && role === 'super_admin' && <WalletDashboard/>}
+        {tab === 'rankings' && role === 'super_admin' && <Rankings />}
         {tab === 'revenue' && role === 'super_admin' && <RevenueDashboard />}
         {tab === 'jobs' && <JobManagement />}
         {tab === 'contracts' && <ContractManagement />}
