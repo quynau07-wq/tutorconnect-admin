@@ -4,7 +4,7 @@ import {getRevenue, type RevenueReport} from './api';
 import './revenue.css';
 
 const periods = [['day', 'Hôm nay'], ['week', 'Tuần này'], ['month', 'Tháng này'], ['3months', '3 tháng'], ['6months', '6 tháng'], ['year', 'Năm nay'], ['custom', 'Tùy chọn']];
-const palette = ['#087f8c', '#6366f1', '#f2a93b', '#e06c86', '#38a88a', '#a6b2c5'];
+const palette = ['#066a5c', '#346795', '#ebad44', '#c54b65', '#44b7a5', '#96a9bf'];
 const money = (n: number) => `${n.toLocaleString('vi-VN')} ₫`;
 const compact = (n: number) => new Intl.NumberFormat('vi-VN', {notation: 'compact', maximumFractionDigits: 1}).format(n);
 const dateLabel = (s: string) => s.split('-').reverse().join('/');

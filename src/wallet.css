@@ -1,0 +1,141 @@
+﻿.wallet-admin {
+  color: #153449;
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.wa-summary,
+.wa-tools {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.wallet-admin button,
+.wa-panel,
+.wa-detail {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #d7e5eb;
+}
+.wallet-admin button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 11px 15px;
+  font-weight: 650;
+  color: #006456;
+  border-radius: 12px;
+}
+.wallet-admin button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.wallet-admin button[aria-pressed='true'] {
+  background: #00695c;
+  color: white;
+}
+.wa-summary button {
+  align-items: flex-start;
+  flex: 1;
+  min-width: 190px;
+  flex-direction: column;
+  padding: 20px;
+}
+.wa-summary strong {
+  font-size: 23px;
+  color: #113347;
+}
+.wa-tools {
+  padding: 15px;
+}
+.wa-tools input {
+  flex: 1;
+  min-width: 200px;
+}
+.wa-tools input,
+.wa-tools select,
+.wa-detail textarea {
+  border: 1px solid #cfdee5;
+  background: #f6fafb;
+  border-radius: 12px;
+  padding: 12px;
+  color: #163446;
+}
+.wa-panel {
+  min-width: 0;
+  overflow: hidden;
+}
+.wallet-admin table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.wallet-admin th,
+.wallet-admin td {
+  text-align: left;
+  padding: 14px;
+  border-top: 1px solid #e3edf0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.wallet-admin th {
+  background: #eff6f9;
+}
+.wallet-admin small {
+  display: block;
+  color: #526b7c;
+  margin-top: 4px;
+}
+.wa-badge {
+  background: #dcf6ed;
+  color: #00695c;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 650;
+}
+.wa-badge.PENDING,
+.wa-badge.pending,
+.wa-badge.PROCESSING {
+  background: #fff0cb;
+  color: #854300;
+}
+.wa-badge.REJECTED,
+.wa-badge.REVIEW,
+.wa-badge.failed {
+  background: #ffe9eb;
+  color: #a92341;
+}
+.wa-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #08263880;
+  display: grid;
+  place-items: center;
+  padding: 15px;
+}
+.wa-detail {
+  width: min(540px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+.wa-detail p {
+  margin: 12px 0;
+}
+.wa-detail textarea {
+  width: 100%;
+  min-height: 84px;
+}
+.wa-detail .wa-tools {
+  padding: 18px 0 0;
+  justify-content: flex-end;
+}
+.wallet-admin [role='alert'] {
+  color: #aa2141;
+  padding: 12px;
+}

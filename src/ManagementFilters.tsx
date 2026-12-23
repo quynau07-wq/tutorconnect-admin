@@ -2,6 +2,7 @@ import { Search, RotateCcw } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 export const CONTRACT_STATUS: Record<string, string> = {
+  INVITED: 'Đã thanh toán · Chờ gia sư',
   WAIT_FIRST_PAYMENT: 'Chờ thanh toán buổi đầu',
   FIRST_SCHEDULED: 'Chờ học buổi đầu',
   AWAIT_DECISION: 'Chờ phụ huynh quyết định',

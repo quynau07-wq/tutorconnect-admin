@@ -18,13 +18,16 @@ export type Tutor = {
   startYear?: string; graduationYear?: string; levels?: string[];
   experienceYears?: string; teachingMethod?: string; achievements?: string; teachingModes?: string[];
   teachingAreas?: string; travelRadius?: string; priceUnit?: string; onlinePrice?: string; offlinePrice?: string;
-  title?: string; strengths?: string; availability?: {dayOfWeek: string; startTime: string; endTime: string}[];
+  title?: string; strengths?: string; availabilityStartDate?: string; availability?: {dayOfWeek: string; startTime: string; endTime: string}[];
   certificates?: {name: string; issuer: string; issuedAt: string; expiresAt: string; image: string}[];
 };
 export type AdminSession = {email: string; role: 'admin' | 'super_admin'};
 export type StaffAdmin = Tutor;
 export type ManagedUser = Tutor;
-export type ProfileUpdate = Partial<Pick<Tutor, 'displayName' | 'phoneNumber' | 'dateOfBirth' | 'age' | 'address' | 'photoURL' | 'documentBase64' | 'degreeImageBase64' | 'certificateImageBase64' | 'subjects' | 'grades' | 'experience' | 'bio'>>;
+export type ProfileUpdate = Partial<Pick<Tutor, 'displayName' | 'phoneNumber' | 'dateOfBirth' | 'age' | 'address' | 'province' | 'ward' | 'district' | 'photoURL' | 'documentBase64' | 'degreeImageBase64' | 'certificateImageBase64' | 'subjects' | 'grades' | 'experience' | 'bio'
+  | 'gender' | 'university' | 'major' | 'educationLevel' | 'educationStatus' | 'startYear' | 'graduationYear'
+  | 'achievements' | 'title' | 'levels' | 'experienceYears' | 'strengths' | 'teachingMethod' | 'teachingModes'
+  | 'teachingAreas' | 'travelRadius' | 'onlinePrice' | 'offlinePrice' | 'priceUnit' | 'availabilityStartDate' | 'availability'>>;
 export type CreateUserPayload = ProfileUpdate & {displayName: string; email: string; password: string};
 export const createUser = (role: 'user' | 'tutor', payload: CreateUserPayload) =>
   request<ManagedUser>(`/api/admin/users/${role}`, {method: 'POST', body: JSON.stringify(payload)});
