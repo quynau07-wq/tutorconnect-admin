@@ -33,7 +33,6 @@ import {
   Menu,
   Plus,
   ShieldCheck,
-  Trash2,
   X,
 } from 'lucide-react';
 import { signOut, User } from 'firebase/auth';
@@ -44,11 +43,11 @@ import JobManagement from './JobManagement';
 import {
   createUser,
   createStaff,
-  deleteStaff,
   listStaff,
   listUsers,
   ManagedUser,
   StaffAdmin,
+  StaffRole,
   Tutor,
   updateStaff,
   updateTutorStatus,
@@ -56,7 +55,24 @@ import {
   updateUserStatus,
 } from './api';
 
-type Props = { user: User; role: 'admin' | 'super_admin' };
+type Props = { user: User; role: StaffRole | 'super_admin' };
+const staffLabel = (role?: string) => role === 'finance_admin' ? 'Admin' : 'Nhân viên';
+function StaffRolePicker({value, onChange}: {value: StaffRole; onChange: (role: StaffRole) => void}) {
+  return <fieldset className="staff-roles field-full">
+    <legend>Vai trò tài khoản</legend>
+    {(['admin', 'finance_admin'] as const).map(role => (
+      <label key={role} className={value === role ? 'chosen' : ''}>
+        <input type="radio" name="staffRole" checked={value === role} onChange={() => onChange(role)} />
+        <span><strong>{staffLabel(role)}</strong>
+          <small>{role === 'admin'
+            ? 'Quản lý hồ sơ và lớp học. Không xem doanh thu hay duyệt hoàn tiền.'
+            : 'Có quyền của nhân viên, thêm thống kê, doanh thu và xử lý hoàn tiền.'}</small>
+        </span>
+      </label>
+    ))}
+  </fieldset>;
+}
+
 type Profile = ManagedUser | StaffAdmin;
 const SUBJECT_OPTIONS = ['Toán', 'Văn', 'Anh văn', 'Lý', 'Hóa', 'Sinh', 'Sử', 'Địa'];
 const GRADE_OPTIONS = Array.from({ length: 12 }, (_, index) => `Lớp ${index + 1}`);
@@ -166,6 +182,8 @@ const EditProfileModal = ({
   onClose: () => void;
   onSave: (payload: Record<string, any>, tab: string) => Promise<void>;
 }) => {
+  const [staffRole, setStaffRole] = useState<StaffRole>(profile.role === 'finance_admin' ? 'finance_admin' : 'admin');
+  const editingStaff = profile.role === 'admin' || profile.role === 'finance_admin';
   const tutorEdit = !creating && profile.role === 'tutor';
   const [tab, setTab] = useState(tutorEdit ? initialTab : 'personal');
   const formState = {
@@ -225,6 +243,7 @@ const EditProfileModal = ({
     setError('');
 
     const payload: Record<string, any> = {
+      ...(editingStaff && staffRole !== profile.role && {role: staffRole}),
       displayName: form.displayName.trim(),
       phoneNumber: form.phoneNumber.trim() || null,
       dateOfBirth: form.dateOfBirth || null,
@@ -322,6 +341,7 @@ const EditProfileModal = ({
           <div key={tab} className="edit-content" id={tutorEdit ? 'edit-panel' : undefined}
             role={tutorEdit ? 'tabpanel' : undefined} aria-labelledby={tutorEdit ? 'edit-'+tab : undefined}>
           {tab === 'personal' && <div className="form-grid">
+            {editingStaff && <StaffRolePicker value={staffRole} onChange={setStaffRole} />}
             <label className="field">
               <span>Họ và tên *</span>
               <input
@@ -501,6 +521,7 @@ const RegisterStaffModal = ({
 }: {
   onClose: () => void;
   onSubmit: (payload: {
+    role: StaffRole;
     email: string;
     password: string;
     displayName: string;
@@ -510,6 +531,7 @@ const RegisterStaffModal = ({
     address?: string;
   }) => Promise<void>;
 }) => {
+  const [staffRole, setStaffRole] = useState<StaffRole>('admin');
   const [form, setForm] = useState({
     displayName: '',
     email: '',
@@ -552,6 +574,7 @@ const RegisterStaffModal = ({
     try {
       setSubmitting(true);
       await onSubmit({
+        role: staffRole,
         displayName: trimmedName,
         email: trimmedEmail,
         password: form.password,
@@ -573,7 +596,7 @@ const RegisterStaffModal = ({
         <div className="modal-header">
           <div>
             <p className="eyebrow">ĐĂNG KÝ TÀI KHOẢN</p>
-            <h2>Thêm admin phụ</h2>
+            <h2>Thêm tài khoản quản trị</h2>
           </div>
           <button className="icon-button modal-close" onClick={onClose}>
             <X size={20} />
@@ -581,6 +604,7 @@ const RegisterStaffModal = ({
         </div>
         <form className="register-form" onSubmit={handleSubmit}>
           <div className="form-grid">
+            <StaffRolePicker value={staffRole} onChange={setStaffRole} />
             <label className="field">
               <span>Họ và tên</span>
               <input
@@ -729,7 +753,7 @@ const pages = {
     icon: ShieldCheck,
     label: 'Quản trị viên',
     title: 'Quản trị viên',
-    hint: 'Quản lý tài khoản nhân viên của trung tâm.',
+    hint: 'Quản lý tài khoản và phân quyền cho nhân viên, admin.',
   },
 };
 type Page = keyof typeof pages;
@@ -759,6 +783,7 @@ const AdminDashboard = ({ user, role }: Props) => {
   const [tab, setTab] = useState<Page>('review');
   const [tutors, setTutors] = useState<Tutor[]>([]);
   const [users, setUsers] = useState<ManagedUser[]>([]);
+  const canFinance = role === 'super_admin' || role === 'finance_admin';
   const [staff, setStaff] = useState<StaffAdmin[]>([]);
   const [selectedProfile, setSelectedProfile] = useState<Profile | null>(null);
   const [editingProfile, setEditingProfile] = useState<Profile | null>(null);
@@ -825,6 +850,7 @@ const AdminDashboard = ({ user, role }: Props) => {
   };
 
   const addStaff = async (payload: {
+    role: StaffRole;
     email: string;
     password: string;
     displayName: string;
@@ -916,13 +942,20 @@ const AdminDashboard = ({ user, role }: Props) => {
     setTab(key);
     window.scrollTo(0, 0);
   };
-  const removeStaff = async (item: Profile) => {
-    if (!window.confirm(`Xóa tài khoản quản trị của ${item.displayName || item.email}?`)) return;
+  const [changingStaff, setChangingStaff] = useState<string | null>(null);
+  const toggleStaff = async (item: Profile) => {
+    const disabled = getAccountLabel(item) !== 'locked';
+    const action = disabled ? 'Khóa' : 'Mở khóa';
+    if (changingStaff || !window.confirm(`${action} tài khoản ${item.email}? ${disabled ? 'Tài khoản sẽ mất quyền truy cập. Hồ sơ và lịch sử vẫn được giữ lại.' : 'Tài khoản sẽ được sử dụng lại với vai trò ' + staffLabel(item.role) + '.'}`)) return;
+    setChangingStaff(item.id);
+    setError('');
     try {
-      await deleteStaff(item.id);
-      setStaff(items => items.filter(value => value.id !== item.id));
+      const updated = await updateStaff(item.id, { disabled });
+      setStaff(items => items.map(value => value.id === item.id ? updated : value));
     } catch (caught: any) {
-      setError(caught.message);
+      setError(caught.message || 'Không thể cập nhật trạng thái tài khoản.');
+    } finally {
+      setChangingStaff(null);
     }
   };
   return (
@@ -946,11 +979,11 @@ const AdminDashboard = ({ user, role }: Props) => {
         </button>
         <nav id="admin-navigation" aria-label="Menu quản trị">
           {groups
-            .filter(group => !group.restricted || role === 'super_admin')
+            .filter(group => !group.restricted || canFinance)
             .map(group => (
               <div key={group.title} className="nav-group">
                 <div className="nav-label">{group.title}</div>
-                {group.items.map(key => {
+                {group.items.filter(key => key !== 'staff' || role === 'super_admin').map(key => {
                   const { icon: Icon, label } = pages[key];
                   return (
                     <button
@@ -972,7 +1005,7 @@ const AdminDashboard = ({ user, role }: Props) => {
           <div className="avatar">{user.email?.[0].toUpperCase()}</div>
           <div>
             <strong title={user.email || ''}>{user.email}</strong>
-            <small>{role === 'super_admin' ? 'Quản trị cấp cao' : 'Quản trị viên'}</small>
+            <small>{role === 'super_admin' ? 'Quản trị cấp cao' : staffLabel(role)}</small>
           </div>
           <button
             aria-label="Đăng xuất"
@@ -1080,7 +1113,7 @@ const AdminDashboard = ({ user, role }: Props) => {
                 {tab === 'staff' && role === 'super_admin' && (
                   <button className="primary compact" onClick={() => setRegisterOpen(true)}>
                     <Plus size={16} />
-                    Thêm quản trị viên
+                    Thêm tài khoản
                   </button>
                 )}
               </ManagementFilters>
@@ -1090,6 +1123,7 @@ const AdminDashboard = ({ user, role }: Props) => {
                     <tr>
                       <th>{reviewTab ? 'Ứng viên' : 'Tài khoản'}</th>
                       <th>{hasTutorStatus ? 'Môn và khối lớp' : 'Số điện thoại'}</th>
+                      {tab === 'staff' && <th>Vai trò</th>}
                       <th>Trạng thái</th>
                       <th>Thao tác</th>
                     </tr>
@@ -1097,7 +1131,7 @@ const AdminDashboard = ({ user, role }: Props) => {
                   <tbody>
                     {loading || !rows.length ? (
                       <tr>
-                        <td colSpan={4} className="empty">
+                        <td colSpan={tab === 'staff' ? 5 : 4} className="empty">
                           {loading
                             ? 'Đang tải dữ liệu…'
                             : error
@@ -1131,6 +1165,9 @@ const AdminDashboard = ({ user, role }: Props) => {
                                 item.phoneNumber || 'Chưa cập nhật'
                               )}
                             </td>
+                            {tab === 'staff' && <td data-label="Vai trò">
+                              <span className={'staff-pill ' + item.role}>{staffLabel(item.role)}</span>
+                            </td>}
                             <td data-label="Trạng thái">
                               <span className={`badge ${status}`}>{getStatusText(status)}</span>
                             </td>
@@ -1161,11 +1198,11 @@ const AdminDashboard = ({ user, role }: Props) => {
                                 ) : tab === 'staff' ? (
                                   role === 'super_admin' && (
                                     <button
-                                      aria-label={`Xóa ${item.email}`}
-                                      className="reject"
-                                      onClick={() => removeStaff(item)}
+                                      disabled={changingStaff !== null}
+                                      className={status === 'locked' ? 'approve' : 'reject'}
+                                      onClick={() => toggleStaff(item)}
                                     >
-                                      <Trash2 size={15} />
+                                      {changingStaff === item.id ? 'Đang lưu…' : status === 'locked' ? 'Mở khóa' : 'Khóa'}
                                     </button>
                                   )
                                 ) : (
@@ -1210,9 +1247,9 @@ const AdminDashboard = ({ user, role }: Props) => {
             </section>
           </>
         )}
-        {tab === 'wallet' && role === 'super_admin' && <WalletDashboard/>}
-        {tab === 'rankings' && role === 'super_admin' && <Rankings />}
-        {tab === 'revenue' && role === 'super_admin' && <RevenueDashboard />}
+        {tab === 'wallet' && canFinance && <WalletDashboard/>}
+        {tab === 'rankings' && canFinance && <Rankings />}
+        {tab === 'revenue' && canFinance && <RevenueDashboard />}
         {tab === 'jobs' && <JobManagement />}
         {tab === 'contracts' && <ContractManagement />}
         {tab === 'operations' && <LearningOperations />}

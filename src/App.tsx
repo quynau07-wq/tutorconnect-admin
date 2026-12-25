@@ -24,7 +24,7 @@ const App = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [adminRole, setAdminRole] = useState<'admin' | 'super_admin' | null>(null);
+  const [adminRole, setAdminRole] = useState<'admin' | 'finance_admin' | 'super_admin' | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [accessStatus, setAccessStatus] = useState<'checking' | 'ready' | 'denied' | 'error'>('checking');
   const [accessError, setAccessError] = useState('');
@@ -67,7 +67,7 @@ const App = () => {
     getAdminSession()
       .then(session => {
         if (!active) return;
-        if (!['admin', 'super_admin'].includes(session.role)) {
+        if (!['admin', 'finance_admin', 'super_admin'].includes(session.role)) {
           setAccessStatus('denied');
           return;
         }
@@ -87,6 +87,36 @@ const App = () => {
       active = false;
     };
   }, [user, sessionRevision]);
+
+  useEffect(() => {
+    if (!user || !adminRole) return;
+    let active = true;
+    let checking = false;
+    const refresh = async () => {
+      if (checking || document.hidden) return;
+      checking = true;
+      try {
+        const session = await getAdminSession();
+        if (active) setAdminRole(session.role);
+      } catch (error: any) {
+        if (active && ([401, 403].includes(error?.status) ||
+            ['auth/user-disabled', 'auth/user-token-expired'].includes(error?.code))) {
+          setAdminRole(null);
+          setAccessStatus('denied');
+          await signOut(auth);
+        }
+      } finally {
+        checking = false;
+      }
+    };
+    const timer = window.setInterval(refresh, 60000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [user, adminRole]);
 
   const login = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -233,7 +263,7 @@ const App = () => {
     );
   }
 
-  return <AdminDashboard user={user} role={adminRole} />;
+  return <AdminDashboard key={user.uid + adminRole} user={user} role={adminRole} />;
 };
 
 export default App;

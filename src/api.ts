@@ -3,7 +3,7 @@ import {auth} from './firebase';
 
 export type AccountStatus = 'active' | 'locked' | 'pending' | 'rejected';
 export type Tutor = {
-  id: string; displayName: string; email: string; role?: 'tutor' | 'user' | 'admin';
+  id: string; displayName: string; email: string; role?: 'tutor' | 'user' | StaffRole;
   phoneNumber?: string | null; dateOfBirth?: string | null; age?: number | string | null;
   address?: string | null; photoURL?: string | null; avatarUrl?: string | null; avatarBase64?: string | null;
   gender?: string; province?: string; ward?: string; district?: string;
@@ -21,7 +21,8 @@ export type Tutor = {
   title?: string; strengths?: string; availabilityStartDate?: string; availability?: {dayOfWeek: string; startTime: string; endTime: string}[];
   certificates?: {name: string; issuer: string; issuedAt: string; expiresAt: string; image: string}[];
 };
-export type AdminSession = {email: string; role: 'admin' | 'super_admin'};
+export type StaffRole = 'admin' | 'finance_admin';
+export type AdminSession = {email: string; role: StaffRole | 'super_admin'};
 export type StaffAdmin = Tutor;
 export type ManagedUser = Tutor;
 export type ProfileUpdate = Partial<Pick<Tutor, 'displayName' | 'phoneNumber' | 'dateOfBirth' | 'age' | 'address' | 'province' | 'ward' | 'district' | 'photoURL' | 'documentBase64' | 'degreeImageBase64' | 'certificateImageBase64' | 'subjects' | 'grades' | 'experience' | 'bio'
@@ -84,11 +85,9 @@ export const updateUserStatus = (uid: string, status: 'active' | 'locked') =>
 
 export const getAdminSession = () => request<AdminSession>('/api/admin/session');
 export const listStaff = () => request<StaffAdmin[]>('/api/admin/staff');
-export const createStaff = (payload: {email: string; password: string; displayName: string; phoneNumber?: string; dateOfBirth?: string; age?: number | string; address?: string; documentBase64?: string}) =>
+export const createStaff = (payload: {role: StaffRole; email: string; password: string; displayName: string; phoneNumber?: string; dateOfBirth?: string; age?: number | string; address?: string; documentBase64?: string}) =>
   request<StaffAdmin>('/api/admin/staff', {method: 'POST', body: JSON.stringify(payload)});
-export const deleteStaff = (uid: string) =>
-  request<void>(`/api/admin/staff/${uid}`, {method: 'DELETE'});
-export const updateStaff = (uid: string, payload: ProfileUpdate & {disabled?: boolean}) =>
+export const updateStaff = (uid: string, payload: ProfileUpdate & {disabled?: boolean; role?: StaffRole}) =>
   request<StaffAdmin>(`/api/admin/staff/${uid}`, {method: 'PATCH', body: JSON.stringify(payload)});
 export type RevenueReport = {
   from: string; to: string; timezone: string; bucket: 'hour' | 'day' | 'month';

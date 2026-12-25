@@ -182,7 +182,7 @@ export default function AccountDetails({
           <div>
             <small>
               <Snowflake size={14} />
-              {tutor ? 'Gia sư' : p.role === 'user' ? 'Người dùng' : 'Quản trị viên'}
+              {tutor ? 'Gia sư' : p.role === 'user' ? 'Người dùng' : p.role === 'finance_admin' ? 'Admin' : 'Nhân viên'}
             </small>
             <h2 id="ad-name">{p.displayName || p.email}</h2>
           </div>
