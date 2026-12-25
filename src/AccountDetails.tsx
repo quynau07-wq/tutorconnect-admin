@@ -43,12 +43,12 @@ function Field({
 }) {
   const empty = value == null || value === '' || value === 'Chưa cập nhật';
   return (
-    <div className={wide ? 'ad-wide' : ''}>
+    <div className={wide ? 'tc-profile-wide' : ''}>
       <dt>
         {Icon && <Icon size={15} />}
         {label}
       </dt>
-      <dd className={empty ? 'ad-missing' : ''}>
+      <dd className={empty ? 'tc-profile-missing' : ''}>
         {empty ? 'Chưa cập nhật' : Array.isArray(value) ? value.join(', ') : value}
       </dd>
     </div>
@@ -56,9 +56,9 @@ function Field({
 }
 function Tags({ label, values }: { label: string; values?: string[] }) {
   return (
-    <div className="ad-wide">
+    <div className="tc-profile-wide">
       <dt>{label}</dt>
-      <dd className="ad-tags">
+      <dd className="tc-profile-tags">
         {values?.length ? values.map(v => <span key={v}>{v}</span>) : 'Chưa cập nhật'}
       </dd>
     </div>
@@ -137,7 +137,7 @@ export default function AccountDetails({
     return src ? (
       <button
         type="button"
-        className="ad-thumb"
+        className="tc-profile-thumb"
         aria-label={'Phóng to ' + name}
         onClick={() => preview(name, src)}
       >
@@ -160,46 +160,46 @@ export default function AccountDetails({
     <dialog
       className="account-details"
       ref={ref}
-      aria-labelledby="ad-name"
+      aria-labelledby="tc-profile-name"
       onCancel={onClose}
       onClick={e => {
         if (e.target === ref.current) onClose();
       }}
     >
-      <div className="ad-layout">
-        <header className="ad-head">
+      <div className="tc-profile-layout">
+        <header className="tc-profile-head">
           {avatar && !broken ? (
             <button
-              className="ad-avatar"
+              className="tc-profile-avatar"
               aria-label="Xem ảnh đại diện"
               onClick={() => preview('Ảnh đại diện', avatar)}
             >
               <img src={avatar} alt="" onError={() => setBroken(true)} />
             </button>
           ) : (
-            <span className="ad-avatar">{initials}</span>
+            <span className="tc-profile-avatar">{initials}</span>
           )}
           <div>
             <small>
               <Snowflake size={14} />
               {tutor ? 'Gia sư' : p.role === 'user' ? 'Người dùng' : p.role === 'finance_admin' ? 'Admin' : 'Nhân viên'}
             </small>
-            <h2 id="ad-name">{p.displayName || p.email}</h2>
+            <h2 id="tc-profile-name">{p.displayName || p.email}</h2>
           </div>
-          <span className={'ad-state ' + status}>{statusText}</span>
-          <button className="ad-close" onClick={onClose} aria-label="Đóng chi tiết">
+          <span className={'tc-profile-state ' + status}>{statusText}</span>
+          <button className="tc-profile-close" onClick={onClose} aria-label="Đóng chi tiết">
             <X size={21} />
           </button>
         </header>
         {tabs.length > 1 && (
-          <div className="ad-tabs" role="tablist" aria-label="Thông tin tài khoản">
+          <div className="tc-profile-tabs" role="tablist" aria-label="Thông tin tài khoản">
             {tabs.map(([key, label, Icon], i) => (
               <button
                 key={key}
-                id={'ad-' + key}
+                id={'tc-profile-' + key}
                 role="tab"
                 aria-selected={tab === key}
-                aria-controls="ad-panel"
+                aria-controls="tc-profile-panel"
                 tabIndex={tab === key ? 0 : -1}
                 onClick={() => setTab(key)}
                 onKeyDown={e => {
@@ -225,9 +225,9 @@ export default function AccountDetails({
         )}
         <div
           key={tab}
-          id="ad-panel"
+          id="tc-profile-panel"
           role={tabs.length > 1 ? 'tabpanel' : undefined}
-          aria-labelledby={tabs.length > 1 ? 'ad-' + tab : undefined}
+          aria-labelledby={tabs.length > 1 ? 'tc-profile-' + tab : undefined}
           tabIndex={0}
         >
           {tab === 'personal' && (
@@ -322,7 +322,7 @@ export default function AccountDetails({
               {docs.length || certificates.length ? (
                 <>
                   <p>Chỉ dành cho quản trị viên. Chọn ảnh để xem rõ hơn.</p>
-                  <div className="ad-docs">
+                  <div className="tc-profile-docs">
                     {docs.map(d => (
                       <figure key={d.name}>
                         {thumbnail(d.name, d.image)}
@@ -352,13 +352,13 @@ export default function AccountDetails({
         </div>
         <footer>
           <button onClick={onClose}>Đóng</button>
-          <button className="ad-edit" onClick={() => onEdit(tab)}>
+          <button className="tc-profile-edit" onClick={() => onEdit(tab)}>
             <Pencil size={16} />
             Sửa thông tin
           </button>
         </footer>
       </div>
-      <dialog ref={viewer} className="ad-viewer" aria-label={zoom?.name} onClose={() => setZoom(null)}>
+      <dialog ref={viewer} className="tc-profile-viewer" aria-label={zoom?.name} onClose={() => setZoom(null)}>
         <button onClick={() => viewer.current?.close()} aria-label="Đóng ảnh">
           <X />
         </button>

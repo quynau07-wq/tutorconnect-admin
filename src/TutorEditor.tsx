@@ -123,7 +123,7 @@ export function tutorEditError(p: Tutor, f: Draft): [string, string] | undefined
 
 export function TutorTabs({ tab, select }: { tab: string; select: (tab: string) => void }) {
   return (
-    <div className="ad-tabs" role="tablist" aria-label="Sửa hồ sơ gia sư">
+    <div className="tc-profile-tabs" role="tablist" aria-label="Sửa hồ sơ gia sư">
       {tabs.map(([id, label, Icon], i) => (
         <button
           type="button"

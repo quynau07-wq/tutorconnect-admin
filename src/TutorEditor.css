@@ -42,7 +42,7 @@ body:has(.tutor-editor) {
   color: white;
   flex-shrink: 0;
 }
-.tutor-editor .ad-tabs button {
+.tutor-editor .tc-profile-tabs button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -55,7 +55,7 @@ body:has(.tutor-editor) {
   border-bottom: 3px solid transparent;
   background: transparent;
 }
-.tutor-editor .ad-tabs button:is(:hover, [aria-selected='true']) {
+.tutor-editor .tc-profile-tabs button:is(:hover, [aria-selected='true']) {
   background: #effaf7;
   border-color: #087767;
   color: #006759;
@@ -188,7 +188,7 @@ body:has(.tutor-editor) {
   .tutor-editor .modal-header {
     padding: 12px;
   }
-  .tutor-editor .ad-tabs button {
+  .tutor-editor .tc-profile-tabs button {
     font-size: 12px;
     padding: 10px 4px;
   }
